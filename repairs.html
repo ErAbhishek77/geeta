@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Repair &amp; Screen Folder Price List | Geeta Communication BKT</title>
+  <meta name="description" content="Check mobile repair and screen folder replacement prices in Bakshi Ka Talab, Lucknow. Standard & original-grade folders for Apple, Samsung, Vivo, Oppo, Redmi, Realme & OnePlus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header-holder"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">Home &rsaquo; Repairs &amp; Prices</div>
+        <h1>Mobile Repair &amp; Screen Folder Prices</h1>
+        <p>Select your brand &amp; repair issues to build an instant estimate list and send it directly to our Bakshi Ka Talab shop on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="repair-steps-bar">
+          <div class="repair-step-item"><span>1</span> Select Brand &amp; Model</div>
+          <div class="repair-step-item"><span>2</span> Select Repair / Folder</div>
+          <div class="repair-step-item"><span>3</span> Ask Quote on WhatsApp</div>
+        </div>
+
+        <div class="repair-layout">
+          <div>
+            <div class="card" style="margin-bottom:20px;">
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="repair-brand">Select Brand</label>
+                  <select id="repair-brand" class="form-control"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="repair-model">Model Name (Optional)</label>
+                  <input type="text" id="repair-model" class="form-control" placeholder="e.g., Redmi Note 11 / iPhone 12">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3" id="repair-services-grid"></div>
+          </div>
+
+          <aside class="estimate-sidebar" aria-label="Repair Estimate List">
+            <div class="estimate-header">
+              <h3 style="font-size:15px;text-transform:uppercase;">Repair Estimate List</h3>
+              <span class="badge-count" id="estimate-count">0</span>
+            </div>
+            <div id="estimate-items" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+              No services selected yet. Click <strong>Add to Estimate</strong> on any repair card.
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:700;">
+              <span>Starting From:</span>
+              <span id="estimate-total" style="color:var(--primary);">₹0</span>
+            </div>
+            <button id="send-estimate-wa" class="btn btn-primary btn-block" style="margin-bottom:8px;">Send Estimate on WhatsApp</button>
+            <a href="tel:7521072675" class="btn btn-outline btn-block">Call 7521072675</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Screen Folder Price List</h2>
+          <span class="heading-underline"></span>
+          <p>Filter by brand to compare Standard / Compatible vs. Original / Service-Grade folder rates.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="folder-brand-tabs"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Brand</th>
+                <th>Model / Series</th>
+                <th>Standard / Compatible Folder</th>
+                <th>Original / Service-Grade</th>
+                <th>Typical Walk-In Time</th>
+              </tr>
+            </thead>
+            <tbody id="folder-table-body"></tbody>
+          </table>
+        </div>
+        <p class="table-note">* Prices are indicative in-store rates and may vary by exact model &amp; stock. Visit Geeta Communication, BKT for a free check.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-holder"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const brandSel = document.getElementById('repair-brand');
+      const modelInput = document.getElementById('repair-model');
+      const grid = document.getElementById('repair-services-grid');
+      const estItems = document.getElementById('estimate-items');
+      const estCount = document.getElementById('estimate-count');
+      const estTotal = document.getElementById('estimate-total');
+      const sendBtn = document.getElementById('send-estimate-wa');
+
+      brandSel.innerHTML = BRANDS.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      let selected = [];
+
+      function renderEstimate() {
+        estCount.textContent = String(selected.length);
+        estCount.classList.remove('bump');
+        void estCount.offsetWidth;
+        estCount.classList.add('bump');
+
+        if (!selected.length) {
+          estItems.innerHTML = 'No services selected yet. Click <strong>Add to Estimate</strong> on any repair card.';
+          estTotal.textContent = '₹0';
+          return;
+        }
+        const total = selected.reduce((sum, s) => sum + s.priceFrom, 0);
+        estTotal.textContent = '₹' + total.toLocaleString('en-IN') + '+';
+        estItems.innerHTML = selected.map(s => `
+          <div class="estimate-item">
+            <span>${s.name}</span>
+            <span style="display:flex;align-items:center;gap:6px;">
+              <strong>₹${s.priceFrom}</strong>
+              <button class="estimate-remove" data-remove="${s.id}" aria-label="Remove">&times;</button>
+            </span>
+          </div>
+        `).join('');
+      }
+
+      grid.innerHTML = REPAIR_SERVICES.map(r => `
+        <div class="card product-card">
+          <div>
+            <span class="product-badge">${r.category} • ${r.time}</span>
+            <h3 style="font-size:15px;margin-bottom:6px;">${r.name}</h3>
+            <p class="product-specs" style="margin-bottom:8px;">${r.desc}</p>
+            <div class="product-price">From ₹${r.priceFrom}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${r.warranty}</div>
+          </div>
+          <button class="btn btn-outline btn-sm btn-block" data-add="${r.id}">Add to Estimate</button>
+        </div>
+      `).join('');
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        const item = REPAIR_SERVICES.find(r => r.id === btn.dataset.add);
+        if (!item) return;
+        if (!selected.find(s => s.id === item.id)) {
+          selected.push(item);
+          renderEstimate();
+          window.GC_SHOW_TOAST('Added to Repair Estimate ✓');
+        } else {
+          window.GC_SHOW_TOAST('Already in your estimate list');
+        }
+      });
+
+      estItems.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove]');
+        if (!btn) return;
+        selected = selected.filter(s => s.id !== btn.dataset.remove);
+        renderEstimate();
+      });
+
+      sendBtn.addEventListener('click', () => {
+        const brand = brandSel.value;
+        const model = modelInput.value.trim() || 'Not specified';
+        const list = selected.length ? selected.map(s => `- ${s.name} (From ₹${s.priceFrom})`).join('\n') : '- General Repair Enquiry';
+        const msg = `Hello Geeta Communication (BKT), I need a repair quote:\nBrand: ${brand}\nModel: ${model}\nServices:\n${list}`;
+        window.open(window.GC_WA_URL(msg), '_blank', 'noopener');
+      });
+
+      // Folder price table filter
+      const folderBrands = ['All', 'Apple', 'Samsung', 'Vivo', 'Oppo', 'Xiaomi/Redmi', 'Realme', 'OnePlus'];
+      const tabs = document.getElementById('folder-brand-tabs');
+      const tbody = document.getElementById('folder-table-body');
+
+      function renderTable(filter) {
+        const rows = filter === 'All' ? SCREEN_FOLDER_PRICES : SCREEN_FOLDER_PRICES.filter(r => r.brand === filter);
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.brand}</strong></td>
+            <td>${r.model}</td>
+            <td>${r.standard}</td>
+            <td style="color:var(--primary-hover);font-weight:600;">${r.original}</td>
+            <td>${r.time}</td>
+          </tr>
+        `).join('');
+      }
+
+      tabs.innerHTML = folderBrands.map((b, i) => `<button class="tab-btn ${i === 0 ? 'active' : ''}" data-brand="${b}">${b}</button>`).join('');
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable(btn.dataset.brand);
+      });
+      renderTable('All');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smartwatches, Analog Watches &amp; Straps | Geeta Communication BKT</title>
+  <meta name="description" content="Bluetooth calling smartwatches, AMOLED smartwatches, classic wristwatches, watch straps & magnetic chargers available in Bakshi Ka Talab, Lucknow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header-holder"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">Home &rsaquo; Watches</div>
+        <h1>Smartwatches, Classic Watches &amp; Accessories</h1>
+        <p>Try Bluetooth calling smartwatches, AMOLED displays, classic analog wristwatches, straps &amp; chargers live in-store at Bakshi Ka Talab.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card" style="background:var(--bg-light);border-left:4px solid var(--primary);margin-bottom:28px;">
+          <h3 style="font-size:15px;margin-bottom:6px;">In-Store Demo &amp; Instant Strap Fitting</h3>
+          <p style="font-size:13.5px;color:var(--text-body);">Not sure how a watch looks or fits on your wrist? Visit <strong>Geeta Communication (Near V-Mart &amp; Bank of India, BKT)</strong> to test Bluetooth calling clarity, screen brightness, and get silicone or metal straps fitted on the spot.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="watch-tabs"></div>
+        </div>
+        <div class="grid-3" id="watch-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-holder"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const categories = ['All Watches', 'Bluetooth Calling Smartwatches', 'AMOLED Smartwatches', 'Analog & Classic Watches', 'Watch Straps & Chargers'];
+      const tabs = document.getElementById('watch-tabs');
+      const grid = document.getElementById('watch-grid');
+      let activeCat = 'All Watches';
+
+      function render() {
+        const items = activeCat === 'All Watches' ? WATCHES_CATALOG : WATCHES_CATALOG.filter(w => w.category === activeCat);
+        grid.innerHTML = items.map(w => `
+          <div class="card product-card">
+            <div>
+              <span class="product-badge">In-Store Demo Available</span>
+              <h3 style="font-size:15px;margin-bottom:6px;">${w.name}</h3>
+              <p class="product-specs" style="margin-bottom:8px;">${w.specs}</p>
+              <div class="product-price">${w.price}</div>
+            </div>
+            <a href="${window.GC_WA_URL('Hello Geeta Communication, please confirm stock for ' + w.name + ' (' + w.price + ').')}" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-block">Check Stock on WhatsApp</a>
+          </div>
+        `).join('');
+      }
+
+      tabs.innerHTML = categories.map((c, i) => `<button class="tab-btn ${i === 0 ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        render();
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

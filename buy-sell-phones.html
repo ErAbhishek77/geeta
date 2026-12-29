@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy, Sell &amp; Exchange Old Phones | Geeta Communication BKT</title>
+  <meta name="description" content="Purane mobile kharide, beche evam badle jate hain. Get instant Cash/UPI for used smartphones or buy checked second-hand phones in Bakshi Ka Talab, Lucknow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header-holder"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">Home &rsaquo; Buy / Sell Phones</div>
+        <h1>Buy, Sell &amp; Exchange Old Phones</h1>
+        <p><em>"Purane Mobile Kharide, Beche Evam Badle Jate Hain"</em> — Instant Cash &amp; Best Exchange Value in Bakshi Ka Talab.</p>
+      </div>
+    </section>
+
+    <!-- Section 1: Sell or Exchange Form -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <h2 style="font-size:20px;text-transform:uppercase;margin-bottom:8px;">Get Instant Old Phone Quote</h2>
+            <span class="heading-underline heading-underline-left"></span>
+            <form id="sell-phone-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sp-brand">Brand</label>
+                  <select id="sp-brand" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="sp-model">Model Name</label>
+                  <input type="text" id="sp-model" class="form-control" placeholder="e.g., iPhone 11 / Redmi Note 10" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sp-storage">RAM / Storage</label>
+                  <input type="text" id="sp-storage" class="form-control" placeholder="e.g., 6GB / 128GB" required>
+                </div>
+                <div class="form-group">
+                  <label for="sp-type">What do you want?</label>
+                  <select id="sp-type" class="form-control">
+                    <option value="Sell for Instant Cash / UPI">Sell for Instant Cash / UPI</option>
+                    <option value="Exchange for Another Phone">Exchange for Another Phone</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sp-condition">Physical Condition</label>
+                <select id="sp-condition" class="form-control">
+                  <option value="Mint">Mint (Like New, No Scratches)</option>
+                  <option value="Good" selected>Good (Light Usage Marks)</option>
+                  <option value="Average">Average (Visible Dents/Scratches)</option>
+                  <option value="Cracked">Cracked Screen / Repair Needed</option>
+                </select>
+                <div class="condition-meter">
+                  <div class="meter-track"><div class="meter-fill" id="condition-fill"></div></div>
+                  <div class="meter-caption" id="condition-caption">Good Condition — High Resale Value Tier</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-weight:500;">
+                  <input type="checkbox" id="sp-box"> I have Original Box &amp; Bill
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send Valuation Request on WhatsApp</button>
+            </form>
+          </div>
+
+          <div class="card" style="background:var(--bg-dark);color:#fff;border-color:var(--bg-dark);">
+            <h3 style="color:#fff;font-size:18px;text-transform:uppercase;margin-bottom:14px;">3-Step Walk-In Process</h3>
+            <ul style="display:flex;flex-direction:column;gap:14px;font-size:13.5px;color:#e0e0e0;">
+              <li><strong style="color:#b7f25a;">1. Bring Phone + Valid ID</strong><br>Carry your phone and Aadhaar/ID (plus box &amp; bill if available for better value).</li>
+              <li><strong style="color:#b7f25a;">2. 10-Minute Check at Shop</strong><br>We check display, battery, camera, network &amp; IMEI transparently in front of you.</li>
+              <li><strong style="color:#b7f25a;">3. Instant Cash / UPI or Exchange</strong><br>Receive instant payment or adjust the amount toward a new or pre-owned phone.</li>
+            </ul>
+            <hr style="border:none;border-top:1px solid #444;margin:20px 0;">
+            <p style="font-size:12.5px;color:#cfcfcf;">Note: Final valuation is confirmed only after physical inspection at our Bakshi Ka Talab shop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Pre-Owned Phones Available In-Store -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pre-Owned Phones Available In-Store</h2>
+          <span class="heading-underline"></span>
+          <p>Checked second-hand smartphones ready for walk-in inspection at Geeta Communication, BKT.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="tabs" id="used-tabs"></div>
+        </div>
+        <div class="grid-3" id="used-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-holder"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const spBrand = document.getElementById('sp-brand');
+      spBrand.innerHTML = BRANDS.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      const condSel = document.getElementById('sp-condition');
+      const condFill = document.getElementById('condition-fill');
+      const condCap = document.getElementById('condition-caption');
+      const tiers = {
+        Mint: { w: '95%', c: '#66a400', t: 'Mint Condition — Top Exchange Value Tier' },
+        Good: { w: '75%', c: '#7cb318', t: 'Good Condition — High Resale Value Tier' },
+        Average: { w: '50%', c: '#f0ad4e', t: 'Average Condition — Fair Local Value Tier' },
+        Cracked: { w: '28%', c: '#d9534f', t: 'Cracked / Repair Needed — Salvage Quote Tier' }
+      };
+
+      function updateMeter() {
+        const tier = tiers[condSel.value] || tiers.Good;
+        condFill.style.width = tier.w;
+        condFill.style.backgroundColor = tier.c;
+        condCap.textContent = tier.t;
+      }
+      condSel.addEventListener('change', updateMeter);
+      updateMeter();
+
+      document.getElementById('sell-phone-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const box = document.getElementById('sp-box').checked ? 'Yes' : 'No';
+        const msg = [
+          'Hello Geeta Communication (BKT), I want to sell/exchange my old phone:',
+          `Brand: ${spBrand.value}`,
+          `Model: ${document.getElementById('sp-model').value}`,
+          `Storage: ${document.getElementById('sp-storage').value}`,
+          `Condition: ${condSel.value}`,
+          `Box & Bill: ${box}`,
+          `Option: ${document.getElementById('sp-type').value}`
+        ].join('\n');
+        window.open(window.GC_WA_URL(msg), '_blank', 'noopener');
+      });
+
+      // Used phones filter
+      const brands = ['All', 'Apple', 'OnePlus', 'Samsung', 'Vivo', 'Redmi', 'Oppo'];
+      const tabs = document.getElementById('used-tabs');
+      const grid = document.getElementById('used-grid');
+      let active = 'All';
+
+      function renderUsed() {
+        const items = active === 'All' ? USED_PHONES_INVENTORY : USED_PHONES_INVENTORY.filter(p => p.brand === active);
+        grid.innerHTML = items.map(p => `
+          <div class="card product-card">
+            <div>
+              <span class="product-badge">${p.condition} • ${p.battery}</span>
+              <h3 style="font-size:15px;margin-bottom:6px;">${p.name}</h3>
+              <p class="product-specs" style="margin-bottom:8px;">${p.note}</p>
+              <div class="product-price">${p.price}</div>
+            </div>
+            <a href="${window.GC_WA_URL('Hello Geeta Communication, I want to check/reserve ' + p.name + ' (' + p.price + ').')}" target="_blank" rel="noopener" class="btn btn-outline btn-sm btn-block">Reserve / Visit Shop</a>
+          </div>
+        `).join('');
+      }
+
+      tabs.innerHTML = brands.map((b, i) => `<button class="tab-btn ${i === 0 ? 'active' : ''}" data-brand="${b}">${b}</button>`).join('');
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        active = btn.dataset.brand;
+        renderUsed();
+      });
+      renderUsed();
+    });
+  </script>
+</body>
+</html>
