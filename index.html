@@ -520,7 +520,7 @@
       const grid = document.getElementById('testimonials-grid');
       if (grid && typeof TESTIMONIALS !== 'undefined') {
         grid.innerHTML = TESTIMONIALS.map(t => `
-          <div class="card testimonial-card reveal">
+          <div class="card testimonial-card">
             <div>
               <div class="stars" aria-label="${t.stars} out of 5 stars">${'★'.repeat(t.stars)}${'☆'.repeat(5 - t.stars)}</div>
               <p class="testimonial-quote">"${t.quote}"</p>

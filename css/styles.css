@@ -1907,7 +1907,8 @@ h1, h2, h3, h4, h5 {
   .section-header { margin-bottom: 28px; }
   .section-header h2 { font-size: 21px; }
   .header-top-inner { justify-content: center; text-align: center; gap: 6px; }
-  .header-top-left, .header-top-right { justify-content: center; gap: 10px; }
+  .header-top-left { justify-content: center; gap: 10px; }
+  .header-top-right { display: none; }
   .brand-name { font-size: 15.5px; }
   .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .main-nav {
