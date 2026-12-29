@@ -36,3 +36,18 @@ Built from scratch using pure **HTML5, CSS3, and vanilla JavaScript** (no framew
 ### Known Notes / Next Possible Versions
 - Replace the placeholder photo slots in `about.html` by adding real photos at `assets/shop-front.jpg` and `assets/shop-board.jpg`.
 - Update indicative prices or add exact model-wise stock directly inside `js/data.js`.
+
+
+---
+
+## v1.1.0 (2026-12-29) — Interactive Issue Checker, Customer Reviews, Updated Pricing & Mobile Polish
+
+### Changes Made
+- **Replaced Cracked vs. Repaired Screen Slider (`index.html`, `css/styles.css`):** Replaced with an interactive **Quick Phone Issue Checker** where visitors tap an issue (*Cracked Screen, Battery Drain, Charging Issue, Water Damage, Speaker / Mic, Hang / Software*) to see estimated starting price, repair time, warranty, and a pre-filled WhatsApp Quote button.
+- **Added Customer Reviews (`js/data.js`, `index.html`):** Expanded `TESTIMONIALS` to 6 local reviews including **Abhishek Gupta**, **Joya Khan**, **Shivansh Singh**, **Mukul Verma**, **Soni Pal**, and **Rahul Verma**, each showing their **phone model**, star rating, service, location, and comment.
+- **Updated Starting Prices (`js/data.js`, `index.html`, `accessories.html`):**
+  - Tempered Glass: **₹40 onwards** (was ₹49)
+  - Mobile Covers: **₹80 onwards** (was ₹99)
+  - Screen Folders: **₹600 onwards** (was ₹999)
+  - Smartwatches: **₹449 onwards** (added budget calling smartwatch entry)
+- **Enhanced Mobile Responsiveness (`css/styles.css`):** Improved spacing, centered top utility bar, full-width stacked hero buttons, 2-column issue checker tabs, single-column stat cards, compact modal padding, and repositioned floating WhatsApp/back-to-top buttons for `<= 768px` and `<= 480px` viewports.

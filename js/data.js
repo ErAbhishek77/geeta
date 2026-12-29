@@ -27,7 +27,7 @@ const BRANDS = [
 ];
 
 const REPAIR_SERVICES = [
-  { id: 'r1', name: 'Screen / Display Folder Replacement', category: 'Display', priceFrom: 999, time: '45–90 mins', warranty: '3 Months Warranty', desc: 'Complete LCD/AMOLED folder replacement for cracked, blank, or touch-dead screens.' },
+  { id: 'r1', name: 'Screen / Display Folder Replacement', category: 'Display', priceFrom: 600, time: '45–90 mins', warranty: '3 Months Warranty', desc: 'Complete LCD/AMOLED folder replacement for cracked, blank, or touch-dead screens.' },
   { id: 'r2', name: 'Outer Glass (OCA) Replacement', category: 'Display', priceFrom: 499, time: '60–120 mins', warranty: '1 Month Warranty', desc: 'Keep your original display intact when only the top glass is cracked.' },
   { id: 'r3', name: 'Battery Replacement', category: 'Power', priceFrom: 599, time: '30–45 mins', warranty: '6 Months Warranty', desc: 'Fix fast draining, swollen, or suddenly shutting-down batteries.' },
   { id: 'r4', name: 'Charging Port / Jack Repair', category: 'Power', priceFrom: 299, time: '30–45 mins', warranty: '1 Month Warranty', desc: 'Solve loose charging cables, slow charging, or dead Type-C/Micro-USB ports.' },
@@ -43,27 +43,27 @@ const SCREEN_FOLDER_PRICES = [
   { brand: 'Apple', model: 'iPhone 12 / 13 Series', standard: '₹3,499 – ₹4,999', original: '₹6,999 – ₹9,500', time: '60–90 mins' },
   { brand: 'Samsung', model: 'Galaxy A12 / A13 / A14 / M12', standard: '₹1,199 – ₹1,599', original: '₹2,199 – ₹2,799', time: '45–60 mins' },
   { brand: 'Samsung', model: 'Galaxy A52 / A53 / A54 (AMOLED)', standard: '₹2,499 – ₹3,299', original: '₹4,999 – ₹6,499', time: '60–90 mins' },
-  { brand: 'Vivo', model: 'Y12 / Y15 / Y17 / Y20 / Y21', standard: '₹999 – ₹1,299', original: '₹1,799 – ₹2,299', time: '45 mins' },
+  { brand: 'Vivo', model: 'Y12 / Y15 / Y17 / Y20 / Y21', standard: '₹600 – ₹1,199', original: '₹1,699 – ₹2,199', time: '45 mins' },
   { brand: 'Vivo', model: 'V23 / V25 / V27 (AMOLED)', standard: '₹2,699 – ₹3,499', original: '₹4,899 – ₹6,200', time: '60–90 mins' },
-  { brand: 'Oppo', model: 'A15 / A16 / A53 / A54', standard: '₹999 – ₹1,399', original: '₹1,899 – ₹2,399', time: '45 mins' },
+  { brand: 'Oppo', model: 'A15 / A16 / A53 / A54', standard: '₹600 – ₹1,299', original: '₹1,799 – ₹2,299', time: '45 mins' },
   { brand: 'Oppo', model: 'F19 / F21 Pro / Reno Series', standard: '₹2,599 – ₹3,499', original: '₹4,799 – ₹5,999', time: '60–90 mins' },
-  { brand: 'Xiaomi/Redmi', model: 'Redmi 9 / 9A / 10 / 12', standard: '₹999 – ₹1,299', original: '₹1,699 – ₹2,199', time: '45 mins' },
+  { brand: 'Xiaomi/Redmi', model: 'Redmi 9 / 9A / 10 / 12', standard: '₹600 – ₹1,199', original: '₹1,599 – ₹2,099', time: '45 mins' },
   { brand: 'Xiaomi/Redmi', model: 'Redmi Note 10 / 11 / 12 Pro', standard: '₹2,299 – ₹2,999', original: '₹3,999 – ₹4,999', time: '60 mins' },
-  { brand: 'Realme', model: 'Realme C11 / C21 / C35 / 9i', standard: '₹999 – ₹1,399', original: '₹1,799 – ₹2,299', time: '45 mins' },
+  { brand: 'Realme', model: 'Realme C11 / C21 / C35 / 9i', standard: '₹600 – ₹1,299', original: '₹1,699 – ₹2,199', time: '45 mins' },
   { brand: 'OnePlus', model: 'Nord CE 2 / CE 3 / 9R', standard: '₹2,699 – ₹3,499', original: '₹4,999 – ₹6,499', time: '60–90 mins' }
 ];
 
 const TEMPERED_PRICE_TABLE = [
-  { type: 'Normal 2D Tempered Glass', price: '₹49', bestFor: 'Everyday basic scratch protection' },
-  { type: '11D / Super D Edge-to-Edge', price: '₹99', bestFor: 'Full screen coverage & smooth touch' },
+  { type: 'Normal 2D Tempered Glass', price: '₹40', bestFor: 'Everyday basic scratch protection' },
+  { type: '11D / Super D Edge-to-Edge', price: '₹80', bestFor: 'Full screen coverage & smooth touch' },
   { type: 'Matte Gaming Anti-Glare Glass', price: '₹149', bestFor: 'Smudge-free smooth gaming & outdoor use' },
   { type: 'Anti-Spy Privacy Glass', price: '₹199', bestFor: 'Hides screen from side angles' },
   { type: 'UV Curved Tempered Glass', price: '₹299', bestFor: 'Curved AMOLED display phones' }
 ];
 
 const COVER_PRICE_TABLE = [
-  { type: 'Clear Silicone Back Cover', price: '₹99', bestFor: 'Slim & lightweight daily protection' },
-  { type: 'Matte / Smoke Translucent Cover', price: '₹149', bestFor: 'Anti-fingerprint sleek finish' },
+  { type: 'Clear Silicone Back Cover', price: '₹80', bestFor: 'Slim & lightweight daily protection' },
+  { type: 'Matte / Smoke Translucent Cover', price: '₹129', bestFor: 'Anti-fingerprint sleek finish' },
   { type: 'Camera-Protect / MagSafe Cover', price: '₹249', bestFor: 'Raised lens guard & magnetic ring' },
   { type: 'Heavy Duty Armor Back Cover', price: '₹299', bestFor: 'Rugged drop & corner shock protection' },
   { type: 'Custom Textured Mobile Skin', price: '₹149 – ₹249', bestFor: 'Scratch protection + stylish look without bulk' }
@@ -85,6 +85,7 @@ const ACCESSORIES_CATALOG = [
 ];
 
 const WATCHES_CATALOG = [
+  { id: 'w0', category: 'Bluetooth Calling Smartwatches', name: 'Smart Fit Daily Calling Watch', price: '₹449', specs: '1.83" HD display • BT Calling • Sports modes • Lightweight' },
   { id: 'w1', category: 'Bluetooth Calling Smartwatches', name: 'Ultra Pro Max Calling Smartwatch', price: '₹999', specs: '2.0" HD display • BT Calling • 7-day battery • IP67' },
   { id: 'w2', category: 'Bluetooth Calling Smartwatches', name: 'Active Fit BT Calling Watch', price: '₹1,299', specs: '1.85" display • 100+ sports modes • Heart rate & SpO2' },
   { id: 'w3', category: 'AMOLED Smartwatches', name: 'Curve AMOLED Premium Watch', price: '₹2,199', specs: '1.96" AMOLED • Always-on display • Metal dial' },
@@ -107,25 +108,52 @@ const USED_PHONES_INVENTORY = [
 
 const TESTIMONIALS = [
   {
-    name: 'Rahul Verma',
+    name: 'Abhishek Gupta',
+    phoneModel: 'Redmi Note 11 Pro',
     location: 'Bakshi Ka Talab, Lucknow',
     service: 'Screen Folder Replacement',
     stars: 5,
-    quote: 'My Redmi Note 11 screen broke badly. Got it replaced in under an hour at Geeta Communication with neat fitting and fair pricing. True to Sahi Seva Sahi Daam!'
+    quote: 'My Redmi Note 11 Pro display broke completely. Got a fresh folder fitted in under an hour at a very genuine price. Touch feels super smooth — true Sahi Seva, Sahi Daam!'
   },
   {
-    name: 'Priya Singh',
+    name: 'Joya Khan',
+    phoneModel: 'Vivo V25 5G',
     location: 'Chandrika Devi Marg, BKT',
-    service: 'Used Phone Purchase',
+    service: 'UV Glass & Back Cover',
     stars: 5,
-    quote: 'Bought a second-hand Vivo smartphone for my brother. They tested every feature in front of us and gave a great exchange price for our old phone.'
+    quote: 'Best shop near V-Mart for UV curved tempered glass and stylish covers. Dust-free fitting, polite behavior, and prices are much better than online.'
   },
   {
-    name: 'Amit Kumar',
+    name: 'Shivansh Singh',
+    phoneModel: 'OnePlus Nord CE 3',
     location: 'BKT Market, Lucknow',
+    service: 'Old Phone Exchange',
+    stars: 5,
+    quote: 'Exchanged my old phone here and got an instant fair quote via UPI in just 10 minutes. Everything is checked transparently right in front of you.'
+  },
+  {
+    name: 'Mukul Verma',
+    phoneModel: 'Samsung Galaxy A54',
+    location: 'Itaunja Road, BKT',
+    service: 'Battery Replacement',
+    stars: 5,
+    quote: 'My Samsung battery was draining fast and heating up. They replaced it quickly with warranty, and now the backup easily lasts a full day.'
+  },
+  {
+    name: 'Soni Pal',
+    phoneModel: 'iPhone 12',
+    location: 'Bakshi Ka Talab, Lucknow',
     service: 'Smartwatch & Accessories',
     stars: 5,
-    quote: 'Best local shop for tempered glass, mobile skins, and calling smartwatches. Huge variety and polite staff near V-Mart.'
+    quote: 'Bought a Bluetooth calling smartwatch starting under ₹500 and a fast charger for my iPhone. Great variety and helpful guidance at the counter.'
+  },
+  {
+    name: 'Rahul Verma',
+    phoneModel: 'Realme 9i',
+    location: 'Bakshi Ka Talab, Lucknow',
+    service: 'Charging Port Repair',
+    stars: 4,
+    quote: 'Quick charging jack repair on the same day. Honest advice without pushing unnecessary repairs. Highly recommended local shop in BKT.'
   }
 ];
 
